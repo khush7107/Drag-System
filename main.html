@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Drag and Drop</title>
+</head>
+
+<body>
+    <div class="split left" draggable="true" ondragstart="dragstartHandler">
+        <div class="centered" draggable="true">
+            <h2>SCREEN 1</h2>
+            <input type="text" id="txt1">
+
+        </div>
+    </div>
+
+    <div class="split right" dropzone=".split right" ondrag="dragoverHandler" ondrop="dropHanddler">
+        <div class="centered" dropzone=".centered">
+            <h2>SCREEN 2 </h2>
+        </div>
+    </div>
+<script>
+    function dragstartHandler(ev){
+        ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    function dragoverHandler(ev){
+        ev.preventdefault();
+    }
+
+    function dropHanddler(ev){
+        ev.preventdefault();
+        const data = ev.dataTransfer.getData("text");
+        ev.target.appendChild(document.getElementById(data));
+    }
+</script>
+</body>
+
+</html>
